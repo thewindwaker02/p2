@@ -1,0 +1,362 @@
+instalar servidor
+npm init -y
+npm install express ejs mongoose
+node server.js
+
+# ESTRUTURA DAS PASTAS
+
+hotel/
+│
+├── node_modules
+├── package.json
+├── server.js
+│
+├── models/
+│   ├── Quarto.js
+│   └── Usuario.js
+│
+├── views/
+│   ├── quartos.ejs
+│   ├── novo-quarto.ejs
+│   ├── editar-quarto.ejs
+│   ├── login.ejs
+│   └── cadastro.ejs
+│
+├── public/
+│   └── style.css
+
+# O QUE VAI EM CADA PASTA
+
+server.js
+
+* servidor
+* rotas
+* CRUD
+* conexão MongoDB
+
+models/
+
+* schemas do banco
+
+views/
+
+* páginas EJS
+
+public/
+
+* CSS
+
+# COMANDOS IMPORTANTES
+
+app.get()
+
+* abrir página
+
+app.post()
+
+* enviar formulário
+
+# CRUD
+
+CREATE
+Model.create()
+
+READ
+Model.find()
+
+UPDATE
+Model.findByIdAndUpdate()
+
+DELETE
+Model.findByIdAndDelete()
+
+# COISAS IMPORTANTES
+
+req.body
+
+* pega dados do formulário
+
+req.params.id
+
+* pega id da URL
+
+res.render()
+
+* abre página EJS
+
+res.redirect()
+
+* redireciona página
+
+# SERVER.JS
+
+const express = require("express")
+const mongoose = require("mongoose")
+
+const app = express()
+
+const Quarto = require("./models/Quarto")
+const Usuario = require("./models/Usuario")
+
+# CONECTAR MONGODB
+
+mongoose.connect("mongodb+srv://joaopedro:201197@projeto.rb4krux.mongodb.net/?appName=projeto")
+
+# CONFIGURAR EJS
+
+app.set("view engine", "ejs")
+
+# LER FORMULÁRIO
+
+app.use(express.urlencoded({ extended: true }))
+
+# LIBERAR CSS
+
+app.use(express.static("./public"))
+
+# ROTA PRINCIPAL
+
+app.get("/", (req, res) => {
+
+    res.redirect("/quartos")
+
+})
+
+# READ
+
+app.get("/quartos", async (req, res) => {
+
+    const quartos = await Quarto.find()
+
+    res.render("quartos", { quartos })
+
+})
+
+# ABRIR PÁGINA NOVO QUARTO
+
+app.get("/quartos/novo", (req, res) => {
+
+    res.render("novo-quarto")
+
+})
+
+# CREATE
+
+app.post("/quartos", async (req, res) => {
+
+    await Quarto.create(req.body)
+
+    res.redirect("/quartos")
+
+})
+
+# ABRIR TELA EDITAR
+
+app.get("/quartos/editar/:id", async (req, res) => {
+
+    const quarto = await Quarto.findById(req.params.id)
+
+    res.render("editar-quarto", { quarto })
+
+})
+
+# UPDATE
+
+app.post("/quartos/editar/:id", async (req, res) => {
+
+    await Quarto.findByIdAndUpdate(req.params.id, req.body)
+
+    res.redirect("/quartos")
+
+})
+
+# DELETE
+
+app.post("/quartos/deletar/:id", async (req, res) => {
+
+    await Quarto.findByIdAndDelete(req.params.id)
+
+    res.redirect("/quartos")
+
+})
+
+# RESERVAR QUARTO
+
+app.post("/quartos/reservar/:id", async (req, res) => {
+
+    const quarto = await Quarto.findById(req.params.id)
+
+    if (quarto.qtde_disponivel > 0) {
+
+        quarto.qtde_disponivel--
+
+        await quarto.save()
+
+    }
+
+    res.redirect("/quartos")
+
+})
+
+# ABRIR PÁGINA CADASTRO
+
+app.get("/cadastro", (req, res) => {
+
+    res.render("cadastro")
+
+})
+
+# CADASTRAR USUÁRIO
+
+app.post("/cadastro", async (req, res) => {
+
+    await Usuario.create(req.body)
+
+    res.redirect("/login")
+
+})
+
+# ABRIR PÁGINA LOGIN
+
+app.get("/login", (req, res) => {
+
+    res.render("login")
+
+})
+
+# LOGAR USUÁRIO
+
+app.post("/login", async (req, res) => {
+
+    const usuario = await Usuario.findOne({ login: req.body.login, senha: req.body.senha })
+
+    if (usuario) {
+
+        res.redirect("/quartos")
+
+    } else {
+
+        res.send("Login ou senha inválidos")
+
+    }
+
+})
+
+# LIGAR SERVIDOR
+
+app.listen(80, () => {
+
+    console.log("Servidor rodando na porta 80")
+
+})
+
+# MODEL QUARTO
+
+const mongoose = require("mongoose")
+
+const QuartoSchema = new mongoose.Schema({
+
+    tipo: String,
+    numero: Number,
+    preco: Number,
+    qtde_disponivel: Number
+
+})
+
+module.exports = mongoose.model("Quarto", QuartoSchema)
+
+# MODEL USUARIO
+
+const mongoose = require("mongoose")
+
+const UsuarioSchema = new mongoose.Schema({
+
+    nome: String,
+    login: String,
+    senha: String
+
+})
+
+module.exports = mongoose.model("Usuario", UsuarioSchema)
+
+# FORMULÁRIO CADASTRAR QUARTO
+
+<form action="/quartos" method="POST">
+
+    <input type="text" name="tipo">
+
+    <input type="number" name="numero">
+
+    <input type="number" name="preco">
+
+    <input type="number" name="qtde_disponivel">
+
+    <button>Cadastrar</button>
+
+</form>
+
+# LISTAR DADOS NO EJS
+
+<% quartos.forEach(quarto => { %>
+
+    <p><%= quarto.tipo %></p>
+
+<% }) %>
+
+# BOTÃO EDITAR
+
+<a href="/quartos/editar/<%= quarto._id %>">Editar</a>
+
+# BOTÃO REMOVER
+
+<form action="/quartos/deletar/<%= quarto._id %>" method="POST">
+
+    <button>Remover</button>
+
+</form>
+
+# BOTÃO RESERVAR
+
+<form action="/quartos/reservar/<%= quarto._id %>" method="POST">
+
+    <button>Reservar</button>
+
+</form>
+
+# ESGOTADO
+
+<% if (quarto.qtde_disponivel === 0) { %>
+
+    <p>Esgotado</p>
+
+<% } else { %>
+
+    <form action="/quartos/reservar/<%= quarto._id %>" method="POST">
+
+        <button>Reservar</button>
+
+    </form>
+
+<% } %>
+
+# CSS
+
+body {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: crimson;
+    font-family: sans-serif;
+
+}
+
+# RODAR SERVIDOR
+
+node server.js
+
+# ABRIR NO NAVEGADOR
+
+http://localhost

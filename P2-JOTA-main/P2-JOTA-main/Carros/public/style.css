@@ -1,0 +1,49 @@
+body {
+  background-color: #f0f4f8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: sans-serif;
+}
+
+h1 {
+  color: #333;
+}
+
+.card {
+  background: white;
+  padding: 16px;
+  margin: 8px;
+  border-radius: 8px;
+  width: 400px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+input {
+  display: block;
+  margin: 8px 0;
+  padding: 8px;
+  width: 300px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+button {
+  padding: 8px 16px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 4px;
+}
+
+a {
+  color: #4CAF50;
+  margin: 8px;
+}
+
+span.esgotado {
+  color: red;
+  font-weight: bold;
+}

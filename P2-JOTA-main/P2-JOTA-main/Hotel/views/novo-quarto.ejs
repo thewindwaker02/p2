@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Novo Quarto</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Cadastrar novo quarto</h1>
+
+  <form action="/quartos" method="POST">
+    <input type="text" name="tipo" placeholder="Tipo (simples, duplo, suíte)"><br><br>
+    <input type="number" name="numero" placeholder="Número"><br><br>
+    <input type="number" name="preco" placeholder="Preço"><br><br>
+    <input type="number" name="qtde_disponivel" placeholder="Quantidade"><br><br>
+    <button type="submit">Cadastrar</button>
+  </form>
+  <br>
+  <a href="/quartos">Voltar</a>
+</body>
+</html>

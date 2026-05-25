@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Editar Quarto</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Editar quarto</h1>
+
+  <form action="/quartos/editar/<%= quarto._id %>" method="POST">
+    <input type="text" name="tipo" value="<%= quarto.tipo %>">
+    <input type="number" name="numero" value="<%= quarto.numero %>">
+    <input type="number" name="preco" value="<%= quarto.preco %>">
+    <input type="number" name="qtde_disponivel" value="<%= quarto.qtde_disponivel %>">
+    <button type="submit">Salvar</button>
+  </form>
+
+  <a href="/quartos">Voltar</a>
+</body>
+</html>

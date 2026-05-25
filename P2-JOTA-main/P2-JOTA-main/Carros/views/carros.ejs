@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Carros</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Carros disponíveis</h1>
+
+  <% carros.forEach(carro => { %>
+    <div class="card">
+      <p><strong><%= carro.marca %> <%= carro.modelo %></strong></p>
+      <p>Ano: <%= carro.ano %></p>
+      <p>Quantidade: <%= carro.qtde_disponivel %></p>
+
+      <a href="/carros/editar/<%= carro._id %>">Editar</a>
+
+      <form action="/carros/deletar/<%= carro._id %>" method="POST">
+        <button type="submit">Remover</button>
+      </form>
+
+      <% if (carro.qtde_disponivel === 0) { %>
+        <span>Esgotado</span>
+      <% } else { %>
+        <form action="/carros/vender/<%= carro._id %>" method="POST">
+          <button type="submit">Vender</button>
+        </form>
+      <% } %>
+
+    </div>
+  <% }) %>
+
+  <a href="/carros/novo">Cadastrar novo carro</a>
+</body>
+</html>

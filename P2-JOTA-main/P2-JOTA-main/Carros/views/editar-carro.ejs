@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Editar Carro</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Editar carro</h1>
+
+  <form action="/carros/editar/<%= carro._id %>" method="POST">
+    <input type="text" name="marca" value="<%= carro.marca %>">
+    <input type="text" name="modelo" value="<%= carro.modelo %>">
+    <input type="number" name="ano" value="<%= carro.ano %>">
+    <input type="number" name="qtde_disponivel" value="<%= carro.qtde_disponivel %>">
+    <button type="submit">Salvar</button>
+  </form>
+
+  <a href="/carros">Voltar</a>
+</body>
+</html>

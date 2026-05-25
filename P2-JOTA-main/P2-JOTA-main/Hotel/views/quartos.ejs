@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quartos</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Quartos disponíveis</h1>
+
+  <% quartos.forEach(quarto => { %>
+    <div class="card">
+      <p><strong>Tipo: <%= quarto.tipo %></strong></p>
+      <p>Número: <%= quarto.numero %></p>
+      <p>Preço: R$ <%= quarto.preco %></p>
+      <p>Quantidade: <%= quarto.qtde_disponivel %></p>
+      <% if (quarto.qtde_disponivel === 0) { %>
+        <p><strong>Esgotado</strong></p>
+      <% } else { %>
+        <form action="/quartos/reservar/<%= quarto._id %>" method="POST">
+          <button type="submit">Reservar</button>
+        </form>
+      <% } %>
+      <br>
+      <a href="/quartos/editar/<%= quarto._id %>">Editar</a>
+      <br>
+      <form action="/quartos/deletar/<%= quarto._id %>" method="POST">
+        <button type="submit">Remover</button>
+      </form>
+      <br>
+    </div>
+  <% }) %>
+
+  <a href="/quartos/novo">Cadastrar novo quarto</a><br>
+  <a href="/cadastro"> Cadastrar novo usuario </a>
+</body>
+</html>
